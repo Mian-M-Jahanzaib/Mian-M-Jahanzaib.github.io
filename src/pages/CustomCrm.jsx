@@ -74,7 +74,7 @@ const questions = [
   },
   {
     q: "Can I hide things from my staff?",
-    a: "Yes. Each person gets their own login, and you decide what they see. Staff could open only their own tasks and documents, for example, while fees stay hidden.",
+    a: "Yes. In the law firm's CRM, staff see their own cases, their own tasks and the documents shared with them. Fees stay hidden.",
   },
 ];
 

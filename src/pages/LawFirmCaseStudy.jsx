@@ -48,6 +48,7 @@ const features = [
 const access = [
   ["Leads and cases", "All of them", "Only their own"],
   ["Tasks", "All of them", "Only their own"],
+  ["Fees and payments", "Visible", "Hidden"],
   ["Documents", "Upload, share and remove", "Open what is shared with them"],
 ];
 
@@ -105,6 +106,10 @@ const LawFirmCaseStudy = () => {
             The whole team now works in one shared system, each with their own
             login. Everyone has the app on their phone and can open it anywhere
             they have a connection.
+          </p>
+          <p>
+            The firm didn't need a new server for it either. I used PHP and
+            MySQL so the app could run on the web hosting they already had.
           </p>
           <p>
             Need something similar? See what a{" "}

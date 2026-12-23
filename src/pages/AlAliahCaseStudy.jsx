@@ -133,6 +133,11 @@ const AlAliahCaseStudy = () => {
             all through development. I kept talking to them and improving the
             app until it fit the way they work.
           </p>
+          <p>
+            The company was also careful about hiring a developer from another
+            country. They tested the app in their own work, and they still use
+            it today.
+          </p>
         </Prose>
       </Section>
 
@@ -141,9 +146,9 @@ const AlAliahCaseStudy = () => {
         title="The result."
         intro={
           <>
-            The client says the app cut their manual work by 70–80%, and they
-            still use it today. After launch they needed room for more units,
-            and I added it. The technical details are on{" "}
+            The client says the app cut their manual work by 70–80%. After
+            launch they needed room for more units, and I added it. The
+            technical details are on{" "}
             <a href={AL_ALIAH_REPO} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>

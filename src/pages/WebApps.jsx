@@ -76,7 +76,7 @@ const questions = [
   },
   {
     q: "Do I need new hosting?",
-    a: "Not always. If your current hosting can run the app, it can live there on its own address. If not, I'll tell you what you need.",
+    a: "Not always. If your current hosting can run the app, it can live there on its own address, like the law firm's does. If not, I'll tell you what you need.",
   },
   {
     q: "Can you build a first version of my startup idea?",
@@ -102,9 +102,9 @@ const WebApps = () => {
             the server, and PostgreSQL or MySQL for the data.
           </p>
           <p>
-            The choice depends on what you already have. If your website runs
-            on ordinary web hosting, PHP and MySQL usually fit there, so you
-            may not need a new server.
+            The choice depends on what you already have. The law firm had
+            ordinary web hosting, so I used PHP and MySQL, and the app runs
+            there today.
           </p>
           <p>
             You don't need to know any of this to start. Tell me what the app

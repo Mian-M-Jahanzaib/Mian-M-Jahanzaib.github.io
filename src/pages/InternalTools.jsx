@@ -85,7 +85,14 @@ const questions = [
   },
   {
     q: "What if I don't know exactly what I need?",
-    a: "That's normal. Show me how you work today, and we'll decide together what to build first.",
+    a: (
+      <>
+        That's normal. Show me how you work today, and we'll decide together
+        what to build first.{" "}
+        <a href="/al-aliah-case-study/">Al Aliah's system</a> started the same
+        way.
+      </>
+    ),
   },
   {
     q: "Can you improve a tool we already have?",

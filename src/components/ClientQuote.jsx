@@ -1,7 +1,6 @@
 import React from "react";
 import { UPWORK_URL } from "../links";
 
-// The note about the family connection has to stay next to the quote
 const ClientQuote = ({ on = "grey", children }) => {
   return (
     <figure
@@ -19,9 +18,6 @@ const ClientQuote = ({ on = "grey", children }) => {
           </p>
           <p className="text-sm md:text-base text-secondary font-medium">
             Admin Manager, Al Aliah International
-          </p>
-          <p className="text-sm md:text-base text-secondary font-medium">
-            Sumbal is a relative of mine and introduced me to the company.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:shrink-0">

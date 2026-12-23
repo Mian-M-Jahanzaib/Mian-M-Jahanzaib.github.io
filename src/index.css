@@ -9,6 +9,59 @@
   }
 }
 
+/* Styles used on more than one page */
+@layer components {
+  .page-title {
+    @apply text-4xl min-[400px]:text-[2.65rem] min-[480px]:text-[3rem] max-md:landscape:text-[2.25rem] md:text-[3.5rem] lg:text-[4.5rem] font-bold leading-[1.05] md:leading-[1.1] tracking-tighter text-primary;
+  }
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-tight tracking-tighter text-balance;
+  }
+  .btn {
+    @apply inline-flex items-center gap-3 rounded-full bg-primary text-white text-sm font-bold tracking-wider transition-all hover:-translate-y-1 hover:shadow-lg;
+  }
+  .nav-link {
+    @apply text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-secondary transition-colors hover:text-primary;
+  }
+  .arrow-link {
+    @apply inline-block border-b border-primary pb-1 text-[10px] md:text-sm font-semibold uppercase tracking-widest text-primary transition-colors hover:border-secondary hover:text-secondary;
+  }
+  .text-links a {
+    @apply text-primary underline underline-offset-4 transition-colors hover:text-secondary;
+  }
+  .lift {
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)];
+  }
+}
+
+/* FAQ answers open smoothly where the browser supports it */
+@keyframes faq-answer {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > :not(summary) {
+    animation: faq-answer 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        content-visibility 0.5s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+}
+
 /* Adds breathing room to the top of sections when clicked from navigation links */
 section[id] {
   scroll-margin-top: 80px;

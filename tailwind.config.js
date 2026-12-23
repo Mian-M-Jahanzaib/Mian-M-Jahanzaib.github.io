@@ -53,6 +53,9 @@ export default {
         "surface-dim": "#d9dadc",
         "on-primary-fixed": "#1b1b1d",
       },
+      // Default speed and curve of every hover, the same curve as src/motion.js
+      transitionDuration: { DEFAULT: "300ms" },
+      transitionTimingFunction: { DEFAULT: "cubic-bezier(0.16, 1, 0.3, 1)" },
       borderRadius: {
         DEFAULT: "0.25rem",
         lg: "0.5rem",

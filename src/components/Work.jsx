@@ -1,19 +1,44 @@
 import React, { useState } from "react";
-// Use 'm' instead of 'motion' to drastically reduce bundle size
-// eslint-disable-next-line no-unused-vars
-import { m } from "framer-motion";
+import Reveal from "./Reveal";
 
 // Importing images from src/assets enables Vite caching and hashing
 import alAliahImg from "../assets/al-aliah-demo.webp";
 import habitgridImg from "../assets/habitgrid.avif";
 import digisphereImg from "../assets/digisphere.avif";
+import landingPagesImg from "../assets/landing-pages.webp";
 import lawFirmImg from "../assets/law-firm-crm.webp";
+import storeImg from "../assets/ecommerce-store.webp";
+
+const PillLink = ({ link, title, active }) => {
+  const isExternal = link.href.startsWith("http");
+
+  return (
+    <a
+      href={link.href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      aria-label={title ? `${link.label}: ${title}` : undefined}
+      tabIndex={active ? undefined : -1}
+      className={`shrink-0 inline-flex items-center gap-1 px-3 py-1.5 border border-primary/20 bg-transparent hover:bg-primary hover:text-white hover:border-primary transition-colors rounded-full text-[10px] font-bold uppercase tracking-widest text-primary ${active ? "" : "pointer-events-none"}`}
+    >
+      {link.label}
+      {isExternal && (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="w-[1em] h-[1em] text-[12px]"
+        >
+          <path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" />
+        </svg>
+      )}
+    </a>
+  );
+};
 
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
-
-  const premiumEase = [0.16, 1, 0.3, 1];
 
   const projects = [
     {
@@ -23,16 +48,38 @@ const Work = () => {
       alt: "Al Aliah property management dashboard showing units, tenants, expiring leases and bounced cheques (demo data)",
       tags: ["Electron.js", "React", "TypeScript", "SQLite"],
       img: alAliahImg,
-      link: "https://github.com/Mian-M-Jahanzaib/Al-Aliah-International-Case-Study",
+      links: [{ label: "Case study", href: "/al-aliah-case-study/" }],
     },
     {
       type: "Client work",
       title: "Law Firm CRM & Internal Tool",
       desc: "Leads, tasks, payments and documents in one web app for a US law firm. Installs on phones too.",
       alt: "Illustration of a law firm CRM on a computer and a phone",
-      tags: ["Web App", "PWA", "Logins & Roles"],
+      tags: ["Web App", "PHP", "MySQL", "PWA"],
       img: lawFirmImg,
-      link: "",
+      links: [{ label: "Case study", href: "/law-firm-case-study/" }],
+    },
+    {
+      type: "Personal project",
+      title: "E-Commerce Store & Back Office",
+      desc: "Online store with an admin area for orders, stock and products. A demo with test payments.",
+      alt: "Catalogue page of the store with demo products and prices",
+      tags: ["Next.js", "Express.js", "PostgreSQL", "Prisma"],
+      img: storeImg,
+      links: [{ label: "Visit", href: "https://jahanzaib-store.vercel.app/" }],
+    },
+    {
+      type: "Personal project",
+      title: "Landing Pages",
+      desc: "Three practice designs, built from scratch without templates or page builders.",
+      alt: "Three landing pages side by side: a nail salon, a gift studio and a kulfi brand",
+      tags: ["HTML", "Tailwind CSS"],
+      img: landingPagesImg,
+      links: [
+        { label: "LA Nails", href: "https://lanails.pages.dev/" },
+        { label: "TDR Studio", href: "https://tdrstudio.pages.dev/" },
+        { label: "Master Kulfi", href: "https://masterkulfi.pages.dev/" },
+      ],
     },
     {
       type: "Personal project",
@@ -40,7 +87,12 @@ const Work = () => {
       desc: "Local-first habit tracker with streaks, daily notes and a yearly heatmap. No accounts, no cloud.",
       tags: ["React", "Node.js", "SQLite"],
       img: habitgridImg,
-      link: "https://github.com/Mian-M-Jahanzaib/habit-grid",
+      links: [
+        {
+          label: "Visit",
+          href: "https://github.com/Mian-M-Jahanzaib/habit-grid",
+        },
+      ],
     },
     {
       type: "Personal project",
@@ -48,7 +100,7 @@ const Work = () => {
       desc: "Blog platform built from scratch, with its own admin panel, SEO tools and automatic sitemap.",
       tags: ["Core PHP", "MySQL", "JavaScript"],
       img: digisphereImg,
-      link: "https://digisphere.iblogger.org/",
+      links: [{ label: "Visit", href: "https://digisphere.iblogger.org/" }],
     },
   ];
 
@@ -86,30 +138,21 @@ const Work = () => {
       id="work"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.2, ease: premiumEase }}
-          className="mb-8 md:mb-10"
-        >
-          <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-primary leading-tight tracking-tighter">
-            Featured Work.
-          </h2>
-        </m.div>
+        <Reveal className="mb-8 md:mb-10">
+          <h2 className="section-title text-primary">Featured Work.</h2>
+        </Reveal>
 
-        <m.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.2, ease: premiumEase }}
-          className="relative w-full h-[500px] md:h-[600px] flex justify-center items-center"
+        <Reveal
+          className="relative w-full h-[540px] md:h-[600px] flex justify-center items-center"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
           {projects.map((project, index) => {
             const isCenter = index === currentIndex;
-            const isClickable = isCenter && project.link;
+            // The picture is a link too, unless the project has several links
+            const link = project.links.length === 1 ? project.links[0] : null;
+            const isExternal = link?.href.startsWith("http");
+            const isClickable = isCenter && link;
             const ImageWrapper = isClickable ? "a" : "div";
 
             return (
@@ -118,12 +161,14 @@ const Work = () => {
                 onClick={() => {
                   if (!isCenter) setCurrentIndex(index);
                 }}
-                className={`absolute w-[85%] max-w-[320px] md:max-w-[450px] bg-white rounded-[2rem] p-4 border border-black/5 transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${getCardStyle(index)}`}
+                className={`absolute w-[85%] max-w-[320px] md:max-w-[450px] bg-white rounded-[2rem] p-4 border border-black/5 transition-all duration-[1200ms] ${getCardStyle(index)}`}
               >
                 <ImageWrapper
-                  href={isClickable ? project.link : undefined}
-                  target={isClickable ? "_blank" : undefined}
-                  rel={isClickable ? "noopener noreferrer" : undefined}
+                  href={isClickable ? link.href : undefined}
+                  target={isClickable && isExternal ? "_blank" : undefined}
+                  rel={
+                    isClickable && isExternal ? "noopener noreferrer" : undefined
+                  }
                   className="group/img relative block aspect-[4/3] rounded-2xl overflow-hidden mb-5 bg-black/5"
                 >
                   <img
@@ -131,7 +176,7 @@ const Work = () => {
                     decoding="async"
                     width="450"
                     height="338"
-                    className={`w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isClickable ? "group-hover/img:scale-105" : ""}`}
+                    className={`w-full h-full object-cover transition-transform duration-[1200ms] ${isClickable ? "group-hover/img:scale-105" : ""}`}
                     src={project.img}
                     alt={project.alt ?? project.title}
                   />
@@ -157,34 +202,37 @@ const Work = () => {
                   <p className="text-[10px] md:text-xs font-bold text-secondary mb-2 uppercase tracking-[0.2em]">
                     {project.type}
                   </p>
-                  <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex flex-col md:flex-row items-start justify-between gap-3 mb-3">
                     <h3 className="text-xl md:text-2xl font-black text-primary tracking-tight pr-2">
                       {project.title}
                     </h3>
 
-                    {isClickable && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 border border-primary/20 bg-transparent hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 rounded-full text-[10px] font-bold uppercase tracking-widest text-primary mt-1"
-                      >
-                        Visit {/* SVG Replacement */}
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          className="w-[1em] h-[1em] text-[12px]"
-                        >
-                          <path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" />
-                        </svg>
-                      </a>
+                    {link && (
+                      <div className="md:mt-1 shrink-0">
+                        <PillLink
+                          link={link}
+                          title={project.title}
+                          active={isCenter}
+                        />
+                      </div>
                     )}
                   </div>
 
                   <p className="text-xs md:text-sm text-secondary font-medium mb-4 leading-relaxed line-clamp-3">
                     {project.desc}
                   </p>
+
+                  {!link && (
+                    <div className="mb-4 flex flex-wrap gap-2">
+                      {project.links.map((item) => (
+                        <PillLink
+                          key={item.href}
+                          link={item}
+                          active={isCenter}
+                        />
+                      ))}
+                    </div>
+                  )}
 
                   <div className="flex gap-2 flex-wrap">
                     {project.tags.map((tag, i) => (
@@ -200,19 +248,13 @@ const Work = () => {
               </div>
             );
           })}
-        </m.div>
+        </Reveal>
 
-        <m.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "0px" }}
-          transition={{ duration: 1.2, ease: premiumEase }}
-          className="flex justify-center items-center gap-6 mt-6 md:mt-8 z-40 relative"
-        >
+        <Reveal className="flex justify-center items-center gap-6 mt-6 md:mt-8 z-40 relative">
           <button
             onClick={handlePrev}
             aria-label="Previous project"
-            className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-primary hover:bg-black/5 transition-colors duration-300"
+            className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-primary hover:bg-black/5 transition-colors"
           >
             {/* SVG Replacement */}
             <svg
@@ -229,7 +271,7 @@ const Work = () => {
             {projects.map((_, idx) => (
               <span
                 key={idx}
-                className={`w-2 h-2 rounded-full transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${currentIndex === idx ? "w-6 bg-primary" : "bg-black/20"}`}
+                className={`w-2 h-2 rounded-full transition-all duration-[800ms] ${currentIndex === idx ? "w-6 bg-primary" : "bg-black/20"}`}
               ></span>
             ))}
           </div>
@@ -237,7 +279,7 @@ const Work = () => {
           <button
             onClick={handleNext}
             aria-label="Next project"
-            className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-primary hover:bg-black/5 transition-colors duration-300"
+            className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-primary hover:bg-black/5 transition-colors"
           >
             {/* SVG Replacement */}
             <svg
@@ -249,7 +291,7 @@ const Work = () => {
               <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
             </svg>
           </button>
-        </m.div>
+        </Reveal>
       </div>
     </section>
   );

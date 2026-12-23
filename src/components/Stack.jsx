@@ -132,22 +132,29 @@ const Stack = () => {
     "TypeScript",
     "Node.js",
     "Next.js",
+    "Secure Authentication",
     "Prisma",
     "PostgreSQL",
     "JavaScript (ES6+)",
     "HTML",
     "CSS",
+    "Automated Testing",
     "Express.js",
     "MongoDB",
     "REST APIs",
-    "UI/UX",
+    "API Integration",
+    "Responsive UI/UX",
   ];
   const baseBottom = [
     "Core PHP",
     "Electron.js",
+    "Offline-First Apps",
     "MySQL",
     "SQLite",
+    "Database Design",
+    "PWA",
     "Tailwind CSS",
+    "PDF Automation",
     "Git",
     "GitHub",
     "Vite",
@@ -155,7 +162,6 @@ const Stack = () => {
     "Render",
     "CI/CD",
     "cPanel/FTP",
-    "OOP",
   ];
 
   const topRow = [...baseTop, ...baseTop, ...baseTop];

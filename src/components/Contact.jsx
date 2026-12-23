@@ -1,12 +1,8 @@
 import React from "react";
-// eslint-disable-next-line no-unused-vars
-import { m } from "framer-motion";
 import { UPWORK_URL } from "../links";
+import Reveal from "./Reveal";
 
 const Contact = () => {
-  // Luxury Apple-style easing curve
-  const premiumEase = [0.16, 1, 0.3, 1];
-
   return (
     <section
       className="py-12 md:py-16 bg-primary relative overflow-hidden"
@@ -17,38 +13,22 @@ const Contact = () => {
 
       <div className="max-w-6xl mx-auto px-6 md:px-12 lg:px-24 text-center relative z-10">
         {/* Animated Availability Badge */}
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.8, ease: premiumEase }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 md:mb-10"
-        >
+        <Reveal className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 md:mb-10">
           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
           <span className="text-[10px] md:text-xs font-bold tracking-widest uppercase text-white/80">
             Available for freelance projects
           </span>
-        </m.div>
+        </Reveal>
 
         {/* Animated Headline */}
-        <m.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.8, ease: premiumEase }}
-          className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold mb-10 md:mb-14 tracking-tighter text-white md:whitespace-nowrap"
-        >
-          Let's build something exceptional.
-        </m.h2>
+        <Reveal className="mb-10 md:mb-16">
+          <h2 className="section-title text-white md:whitespace-nowrap">
+            Let's build something exceptional.
+          </h2>
+        </Reveal>
 
         {/* Animated Grid Wrapper (Moves all cards perfectly together) */}
-        <m.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.8, ease: premiumEase }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
-        >
+        <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           {/* Email Card */}
           <a
             className="group p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 hover:-translate-y-2 transition-all duration-500 flex flex-col items-center justify-center text-center gap-3 backdrop-blur-md"
@@ -98,13 +78,12 @@ const Contact = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {/* Briefcase icon */}
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"
               className="w-10 h-10 text-white/50 group-hover:text-white group-hover:scale-110 transition-all duration-500 mb-2"
             >
-              <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+              <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z" />
             </svg>
             <span className="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-white/70 group-hover:text-white transition-colors duration-500">
               Upwork
@@ -135,7 +114,7 @@ const Contact = () => {
               linkedin.com/in/mian-m-jahanzaib
             </span>
           </a>
-        </m.div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import React from "react";
 // eslint-disable-next-line no-unused-vars
 import { m } from "framer-motion";
+import { UPWORK_URL } from "../links";
 
 const Contact = () => {
   // Luxury Apple-style easing curve
@@ -25,7 +26,7 @@ const Contact = () => {
         >
           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
           <span className="text-[10px] md:text-xs font-bold tracking-widest uppercase text-white/80">
-            Available for freelance projects and full/part-time opportunities
+            Available for freelance projects
           </span>
         </m.div>
 
@@ -46,7 +47,7 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.8, ease: premiumEase }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
         >
           {/* Email Card */}
           <a
@@ -87,6 +88,29 @@ const Contact = () => {
             </span>
             <span className="text-sm md:text-base font-medium text-white/50 group-hover:text-white/90 transition-colors duration-500">
               +92 371 1570073
+            </span>
+          </a>
+
+          {/* Upwork Card */}
+          <a
+            className="group p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 hover:-translate-y-2 transition-all duration-500 flex flex-col items-center justify-center text-center gap-3 backdrop-blur-md"
+            href={UPWORK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {/* Briefcase icon */}
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="w-10 h-10 text-white/50 group-hover:text-white group-hover:scale-110 transition-all duration-500 mb-2"
+            >
+              <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+            </svg>
+            <span className="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-white/70 group-hover:text-white transition-colors duration-500">
+              Upwork
+            </span>
+            <span className="text-sm md:text-base font-medium text-white/50 group-hover:text-white/90 transition-colors duration-500">
+              Hire me on Upwork
             </span>
           </a>
 

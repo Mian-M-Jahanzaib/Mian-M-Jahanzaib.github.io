@@ -72,7 +72,7 @@ export default {
         section: "120px",
       },
       fontFamily: {
-        // MENTOR FIX: Added fallbacks to prevent font flashing
+        // Added fallbacks to prevent font flashing
         "headline-md": ["Inter", "system-ui", "sans-serif"],
         "label-md": ["Inter", "system-ui", "sans-serif"],
         "label-sm": ["Inter", "system-ui", "sans-serif"],

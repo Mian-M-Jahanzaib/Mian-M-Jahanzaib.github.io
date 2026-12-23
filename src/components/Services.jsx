@@ -8,7 +8,7 @@ const Services = () => {
   return (
     <section className="py-12 md:py-16 bg-surface-container-low" id="services">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-        {/* MENTOR FIX: Swapped motion for m to reduce bundle size */}
+        {/* Swapped motion for m to reduce bundle size */}
         <m.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -29,7 +29,7 @@ const Services = () => {
           {/* Card 1: Business Owners */}
           <div className="group bg-white rounded-3xl p-8 md:p-10 border border-black/5 shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-2">
             <div className="w-14 h-14 bg-black/5 text-primary rounded-2xl flex items-center justify-center mb-6 transition-colors duration-500 group-hover:bg-primary group-hover:text-white">
-              {/* MENTOR FIX: Replaced desktop_windows text with native SVG */}
+              {/* Replaced desktop_windows text with native SVG */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -56,7 +56,7 @@ const Services = () => {
           {/* Card 2: Tech Startups */}
           <div className="group bg-white rounded-3xl p-8 md:p-10 border border-black/5 shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-2">
             <div className="w-14 h-14 bg-black/5 text-primary rounded-2xl flex items-center justify-center mb-6 transition-colors duration-500 group-hover:bg-primary group-hover:text-white">
-              {/* MENTOR FIX: Replaced rocket_launch text with native SVG */}
+              {/* Replaced rocket_launch text with native SVG */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -89,7 +89,7 @@ const Services = () => {
           {/* Card 3: E-Commerce & Websites */}
           <div className="group bg-white rounded-3xl p-8 md:p-10 border border-black/5 shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-2">
             <div className="w-14 h-14 bg-black/5 text-primary rounded-2xl flex items-center justify-center mb-6 transition-colors duration-500 group-hover:bg-primary group-hover:text-white">
-              {/* MENTOR FIX: Replaced storefront text with native SVG */}
+              {/* Replaced storefront text with native SVG */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"

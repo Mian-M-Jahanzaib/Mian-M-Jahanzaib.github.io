@@ -8,7 +8,7 @@ const BackToTop = () => {
     let ticking = false;
 
     const handleScroll = () => {
-      // MENTOR FIX: Throttle the scroll event to 60fps to prevent layout thrashing
+      // Throttle the scroll event to 60fps to prevent layout thrashing
       if (!ticking) {
         window.requestAnimationFrame(() => {
           // 1. Visibility Logic

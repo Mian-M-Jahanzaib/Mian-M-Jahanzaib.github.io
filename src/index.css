@@ -2,14 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* MENTOR FIX: Native, performant, and accessible smooth scrolling */
+/* Native, performant, and accessible smooth scrolling */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 }
 
-/* MENTOR FIX: Adds breathing room to the top of sections when clicked from navigation links */
+/* Adds breathing room to the top of sections when clicked from navigation links */
 section[id] {
   scroll-margin-top: 80px;
 }

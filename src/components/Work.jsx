@@ -1,13 +1,13 @@
 import React, { useState } from "react";
-// MENTOR FIX: Use 'm' instead of 'motion' to drastically reduce bundle size
+// Use 'm' instead of 'motion' to drastically reduce bundle size
 // eslint-disable-next-line no-unused-vars
 import { m } from "framer-motion";
 
-// MENTOR FIX: Importing images from src/assets enables Vite caching and hashing
-import alAliahImg from "../assets/al-aliah.webp";
+// Importing images from src/assets enables Vite caching and hashing
+import alAliahImg from "../assets/al-aliah-demo.webp";
 import habitgridImg from "../assets/habitgrid.avif";
 import digisphereImg from "../assets/digisphere.avif";
-import shopifyImg from "../assets/shopify.avif";
+import lawFirmImg from "../assets/law-firm-crm.webp";
 
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -17,32 +17,38 @@ const Work = () => {
 
   const projects = [
     {
-      title: "Al Aliah Management CRM",
-      desc: "Secure, high-performance Electron desktop application engineered for a Dubai-based real estate client to manage complex property workflows.",
-      tags: ["Electron.js", "Node.js", "React"],
+      type: "Client work",
+      title: "Al Aliah Property Management System",
+      desc: "Offline desktop app for a 30+ unit Abu Dhabi property. The client reports 70–80% less manual work.",
+      alt: "Al Aliah property management dashboard showing units, tenants, expiring leases and bounced cheques (demo data)",
+      tags: ["Electron.js", "React", "TypeScript", "SQLite"],
       img: alAliahImg,
       link: "https://github.com/Mian-M-Jahanzaib/Al-Aliah-International-Case-Study",
     },
     {
+      type: "Client work",
+      title: "Law Firm CRM & Internal Tool",
+      desc: "Leads, tasks, payments and documents in one web app for a US law firm. Installs on phones too.",
+      alt: "Illustration of a law firm CRM on a computer and a phone",
+      tags: ["Web App", "PWA", "Logins & Roles"],
+      img: lawFirmImg,
+      link: "",
+    },
+    {
+      type: "Personal project",
       title: "HabitGrid",
-      desc: "A full-stack, responsive habit-tracking web platform focused on intuitive user experience and dynamic data visualization.",
+      desc: "Local-first habit tracker with streaks, daily notes and a yearly heatmap. No accounts, no cloud.",
       tags: ["React", "Node.js", "SQLite"],
       img: habitgridImg,
       link: "https://github.com/Mian-M-Jahanzaib/habit-grid",
     },
     {
+      type: "Personal project",
       title: "DigiSphere",
-      desc: "A robust, dynamic tech blog platform. Architected with a custom admin panel and strict SEO management including automated XML sitemap generation.",
-      tags: ["Core PHP", "MySQL", "SEO Architecture"],
+      desc: "Blog platform built from scratch, with its own admin panel, SEO tools and automatic sitemap.",
+      tags: ["Core PHP", "MySQL", "JavaScript"],
       img: digisphereImg,
       link: "https://digisphere.iblogger.org/",
-    },
-    {
-      title: "Shopify-Linked POS System",
-      desc: "Built a custom POS system for a local retail client, synced in real-time with their Shopify storefront — handling inventory, order processing, and automated stock updates.",
-      tags: ["Prisma", "Shopify API", "Node.js"],
-      img: shopifyImg,
-      link: "",
     },
   ];
 
@@ -127,13 +133,13 @@ const Work = () => {
                     height="338"
                     className={`w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isClickable ? "group-hover/img:scale-105" : ""}`}
                     src={project.img}
-                    alt={project.title}
+                    alt={project.alt ?? project.title}
                   />
 
                   {isClickable && (
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-sm">
                       <div className="w-12 h-12 bg-white text-primary rounded-full flex items-center justify-center scale-75 group-hover/img:scale-100 transition-transform duration-500 shadow-xl">
-                        {/* MENTOR FIX: SVG Replacement */}
+                        {/* SVG Replacement */}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -148,6 +154,9 @@ const Work = () => {
                 </ImageWrapper>
 
                 <div className="px-2 pb-2">
+                  <p className="text-[10px] md:text-xs font-bold text-secondary mb-2 uppercase tracking-[0.2em]">
+                    {project.type}
+                  </p>
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <h3 className="text-xl md:text-2xl font-black text-primary tracking-tight pr-2">
                       {project.title}
@@ -160,7 +169,7 @@ const Work = () => {
                         rel="noopener noreferrer"
                         className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 border border-primary/20 bg-transparent hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 rounded-full text-[10px] font-bold uppercase tracking-widest text-primary mt-1"
                       >
-                        Visit {/* MENTOR FIX: SVG Replacement */}
+                        Visit {/* SVG Replacement */}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -202,9 +211,10 @@ const Work = () => {
         >
           <button
             onClick={handlePrev}
+            aria-label="Previous project"
             className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-primary hover:bg-black/5 transition-colors duration-300"
           >
-            {/* MENTOR FIX: SVG Replacement */}
+            {/* SVG Replacement */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -226,9 +236,10 @@ const Work = () => {
 
           <button
             onClick={handleNext}
+            aria-label="Next project"
             className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-primary hover:bg-black/5 transition-colors duration-300"
           >
-            {/* MENTOR FIX: SVG Replacement */}
+            {/* SVG Replacement */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"

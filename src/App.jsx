@@ -1,31 +1,33 @@
-import React, { Suspense, lazy } from "react";
-// MENTOR FIX: Added LazyMotion and domAnimation for huge bundle savings
+import React from "react";
+// Added LazyMotion and domAnimation for huge bundle savings
 import { MotionConfig, LazyMotion, domAnimation } from "framer-motion";
 import Hero from "./components/Hero";
 import Stack from "./components/Stack";
 import BackToTop from "./components/BackToTop";
 
-// MENTOR FIX: Lazy load the below-the-fold components so they don't block the initial page render
-const Services = lazy(() => import("./components/Services"));
-const Work = lazy(() => import("./components/Work"));
-const Contact = lazy(() => import("./components/Contact"));
-const Footer = lazy(() => import("./components/Footer"));
+// Imported directly (not lazily) so every section is in the pre-rendered HTML
+import Services from "./components/Services";
+import Work from "./components/Work";
+import Testimonial from "./components/Testimonial";
+import About from "./components/About";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 function App() {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
         <div className="antialiased font-body-md text-body-md text-on-surface bg-surface min-h-screen">
-          <Hero />
-          <Stack />
-
-          {/* MENTOR FIX: Suspense acts as a placeholder while the lazy components download */}
-          <Suspense fallback={<div className="min-h-screen" />}>
+          <main>
+            <Hero />
+            <Stack />
             <Services />
             <Work />
+            <Testimonial />
+            <About />
             <Contact />
-            <Footer />
-          </Suspense>
+          </main>
+          <Footer />
 
           <BackToTop />
         </div>

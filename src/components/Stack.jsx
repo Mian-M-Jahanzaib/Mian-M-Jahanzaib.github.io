@@ -7,14 +7,14 @@ const MarqueeRow = ({ items, direction = "left", speed = 1 }) => {
   const startX = useRef(0);
   const scrollLeft = useRef(0);
 
-  // MENTOR FIX: Track if the component is actually on screen
+  // Track if the component is actually on screen
   const isInView = useRef(false);
 
   useEffect(() => {
     const row = rowRef.current;
     if (!row) return;
 
-    // MENTOR FIX: Use IntersectionObserver to pause off-screen animations
+    // Use IntersectionObserver to pause off-screen animations
     const observer = new IntersectionObserver(
       ([entry]) => {
         isInView.current = entry.isIntersecting;
@@ -31,7 +31,7 @@ const MarqueeRow = ({ items, direction = "left", speed = 1 }) => {
     let animationFrameId;
 
     const scroll = () => {
-      // MENTOR FIX: Only run expensive DOM calculations if the element is actually on screen!
+      // Only run expensive DOM calculations if the element is actually on screen!
       if (!isDragging.current && row && isInView.current) {
         const halfWidth = row.scrollWidth / 2;
 
@@ -92,7 +92,7 @@ const MarqueeRow = ({ items, direction = "left", speed = 1 }) => {
   return (
     <div
       ref={rowRef}
-      /* MENTOR FIX: Hide duplicate animated visual text from screen readers */
+      /* Hide duplicate animated visual text from screen readers */
       aria-hidden="true"
       className="flex overflow-x-hidden cursor-grab active:cursor-grabbing w-full no-scrollbar select-none"
       style={{ touchAction: "pan-y" }} // Allows vertical page scrolling, but captures horizontal swipes
@@ -133,7 +133,7 @@ const Stack = () => {
     "Node.js",
     "Next.js",
     "Prisma",
-    "Shopify API",
+    "PostgreSQL",
     "JavaScript (ES6+)",
     "HTML",
     "CSS",
@@ -166,7 +166,7 @@ const Stack = () => {
 
   return (
     <section className="py-12 md:py-24 border-b border-outline-variant/30 bg-surface-container-lowest overflow-hidden">
-      {/* MENTOR FIX: Visually hidden but clean <ul> list for screen readers and SEO crawlers */}
+      {/* Visually hidden but clean <ul> list for screen readers and SEO crawlers */}
       <div className="sr-only">
         <h2>Technical Skills</h2>
         <ul>

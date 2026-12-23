@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-COnpUsM8.js";import{a as t,o as n}from"./framer-BmJpSiRk.js";e(n(),1);var r=t(),i=({children:e})=>(0,r.jsx)(`div`,{className:`text-links space-y-5 text-base md:text-lg text-secondary font-medium leading-relaxed`,children:e});export{i as t};
